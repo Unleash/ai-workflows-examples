@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="demo-token" content="__DEMO_TOKEN__" />
+    <title>Fernhill Coffee · Claude and Unleash demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <main class="stage">
+        <div class="stage-bar">
+          <span class="stage-url" id="stage-url"></span>
+          <span class="app-status" id="app-status" role="status"></span>
+        </div>
+        <section class="flagbar" aria-label="Feature flags">
+          <div class="flagbar-head">
+            <h2>Feature flags</h2>
+            <p id="flagbar-note"></p>
+          </div>
+          <ul id="flags"></ul>
+        </section>
+        <p class="preview-banner" id="preview-banner" hidden></p>
+        <iframe id="shop" title="The shop: the application Claude works on"></iframe>
+      </main>
+
+      <aside class="claude" aria-label="Claude">
+        <header class="claude-head">
+          <div class="claude-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.6 7.2L20 6l-4.4 5.2L22 12l-6.4.8L20 18l-6.4-3.2L12 22l-1.6-7.2L4 18l4.4-5.2L2 12l6.4-.8L4 6l6.4 3.2L12 2Z" fill="currentColor" /></svg>
+            <span>Claude</span>
+            <span class="pill" id="busy" hidden>working</span>
+          </div>
+          <div class="claude-tools">
+            <button type="button" class="ghost" id="show-skills" hidden>Skills</button>
+            <button type="button" class="ghost" id="show-diff" hidden>View changes</button>
+            <button type="button" class="ghost" id="reset" title="Throw away Claude's changes and start from a fresh copy">Start over</button>
+          </div>
+        </header>
+
+        <div class="feed" id="feed" aria-live="polite">
+          <section class="picker" id="picker">
+            <h2>Run a skill</h2>
+            <p>A skill is a file of instructions in <code>.claude/skills</code>. You start one with a slash command, the same as in Claude Code. Pick an example, or type <code>/</code> below.</p>
+            <div id="skill-cards"></div>
+          </section>
+        </div>
+
+        <form class="composer" id="run-form">
+          <ul class="slash-menu" id="slash-menu" hidden></ul>
+          <textarea id="prompt" rows="2" placeholder="Type / to pick a skill" required></textarea>
+          <div class="composer-foot">
+            <span class="fine" id="composer-note">Enter to run · Shift+Enter for a new line</span>
+            <button type="button" class="ghost" id="stop" hidden>Stop</button>
+            <button type="submit" class="primary" id="run">Run</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+
+    <dialog id="diff-dialog">
+      <header><h2>What Claude changed</h2><button type="button" class="ghost" id="close-diff">Close</button></header>
+      <pre id="diff"></pre>
+    </dialog>
+
+    <dialog id="skill-dialog">
+      <header><h2 id="skill-title"></h2><button type="button" class="ghost" id="close-skill">Close</button></header>
+      <pre id="skill-source"></pre>
+    </dialog>
+
+    <dialog id="reset-dialog">
+      <h2>Start over?</h2>
+      <p>This throws away the changes Claude made in the demo copy and starts from the repository as it is now. Flags already created in Unleash stay there.</p>
+      <div class="dialog-foot"><button type="button" class="ghost" id="reset-cancel">Cancel</button><button type="button" class="primary" id="reset-confirm">Start over</button></div>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

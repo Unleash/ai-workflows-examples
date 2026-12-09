@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "unleash": {
+      "type": "http",
+      "url": "${UNLEASH_BASE_URL}/api/admin/mcp",
+      "headers": {
+        "Authorization": "Bearer ${UNLEASH_PAT}"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__unleash__search",
+      "mcp__unleash__inspect",
+      "mcp__unleash__evaluate",
+      "mcp__unleash__audit",
+      "mcp__unleash__docs",
+      "mcp__unleash__manage_flag",
+      "Bash(npm test)",
+      "Bash(npm run typecheck)"
+    ],
+    "ask": [
+      "mcp__unleash__release",
+      "mcp__unleash__kill_switch",
+      "mcp__unleash__experiment",
+      "mcp__unleash__configure"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fernhill Coffee</title>
+    <link rel="stylesheet" href="/shop.css" />
+  </head>
+  <body>
+    <main class="store">
+      <header class="store-head">
+        <a class="brand" href="/">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c6 4 9 9 9 14a9 9 0 0 1-18 0c0-5 3-10 9-14Z" fill="currentColor" /><path d="M16 12v14M16 18l-4-3M16 22l4-3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg>
+          <span>Fernhill Coffee</span>
+        </a>
+        <nav class="store-nav" aria-label="Shop">
+          <span class="is-current">Shop</span>
+          <span>Subscriptions</span>
+          <span>Brew guides</span>
+        </nav>
+      </header>
+
+      <div class="store-body">
+        <section class="catalog" aria-label="Products" id="catalog">
+          <div class="hero">
+            <p class="eyebrow">Roasted this week</p>
+            <h1>Small-batch coffee, and the kit to brew it well.</h1>
+          </div>
+          <div class="grid" id="products"></div>
+        </section>
+
+        <aside class="order" aria-label="Your order">
+          <h2>Your order</h2>
+          <ul class="lines" id="lines"></ul>
+          <p class="empty" id="empty" hidden>Your basket is empty. Add something from the shelf.</p>
+          <div class="receipt" id="receipt" aria-live="polite"></div>
+          <button class="pay" type="button" disabled>Pay <span id="pay-total"></span></button>
+          <p class="fine">Prices are worked out by the checkout service.</p>
+        </aside>
+      </div>
+    </main>
+
+    <script type="module" src="/shop.js"></script>
+  </body>
+</html>

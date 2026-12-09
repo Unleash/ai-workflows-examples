@@ -1,0 +1,28 @@
+{
+  "name": "unleash-claude-code-example",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Three feature flag use cases for Claude Code agents with Unleash: build behind a flag, release through a template, validate and clean up",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --import tsx app/src/server.ts",
+    "test": "vitest run --exclude \"demo/**\"",
+    "typecheck": "tsc --noEmit",
+    "demo": "node demo/server.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "unleash-client": "^6.12.2"
+  },
+  "devDependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.337",
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
